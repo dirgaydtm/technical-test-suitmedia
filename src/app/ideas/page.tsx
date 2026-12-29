@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/shared/components/placeholder-page";
+import { Banner } from "@/shared/components/banner";
 
 export const metadata: Metadata = { title: "Ideas" };
 
 export default function IdeasPage() {
-  return <PlaceholderPage title="Ideas" />;
+  return (
+    <Banner
+      title="Ideas"
+      subtitle="Where all our great things begin"
+      image="/banner.jpg"
+    />
+  );
 }

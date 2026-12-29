@@ -10,3 +10,17 @@
   max-width: none;
   margin-inline: auto;
 }
+
+@utility parallax {
+  @supports (animation-timeline: scroll()) {
+    animation: parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes parallax {
+  to {
+    translate: 0 var(--parallax);
+  }
+}

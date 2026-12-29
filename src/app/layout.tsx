@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${roboto.variable} antialiased`}>
       <body>
         <Header />
-        <main className="pt-20 md:pt-25">{children}</main>
+        <main>{children}</main>
       </body>
     </html>
   );
