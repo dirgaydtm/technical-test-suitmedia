@@ -2,7 +2,7 @@
 
 Halaman daftar Ideas untuk technical test magang Suitmedia, dikerjakan oleh Dirga Yuditama.
 
-Demo: https://dirga-suitmedia.vercel.app
+Demo: https://project-test-dirga-yuditama.vercel.app
 
 ## Tech stack
 
