@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ideas Suitmedia
 
-## Getting Started
+Halaman daftar Ideas untuk technical test magang Suitmedia, dikerjakan oleh Dirga Yuditama.
 
-First, run the development server:
+Demo: https://dirga-suitmedia.vercel.app
+
+## Tech stack
+
+| Teknologi       | Versi  |
+| --------------- | ------ |
+| Next.js         | 16.5.3 |
+| React           | 19.3.1 |
+| TypeScript      | 5.9.3  |
+| Tailwind CSS    | 4.3.3  |
+| hamburger-react | 3.1.0  |
+| Biome           | 2.4.2  |
+
+## Running the project
+
+Copy `.env.example` menjadi `.env`, lalu isi `IDEAS_API_URL` dengan URL API ideas.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+cp .env.example .env
+```
+
+Dengan bun:
+
+```bash
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Atau dengan npm:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Setelah itu, buka http://localhost:3000.
 
-## Learn More
+## Limitation
 
-To learn more about Next.js, take a look at the following resources:
+Sekarang semua card menampilkan placeholder logo Suitmedia karena thumbnail dari API tidak dapat diakses. Pada 29 Desember 2026 saya mengecek 274 post: 269 memiliki URL thumbnail tetapi semuanya return 403, sedangkan 5 lainnya tidak memiliki gambar. URL dari API tetap digunakan, sehingga gambar aslinya akan muncul jika aksesnya dibuka.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src
+├── app                # route halaman
+│   ├── api/ideas      # proxy API
+│   └── ideas          # halaman Ideas
+├── features
+│   └── ideas          # fetch data dan parameter URL
+│       ├── components # card, daftar post, pagination
+│       └── hooks
+└── shared             # dipakai bersama
+    ├── components     # header, banner, placeholder
+    └── hooks
+```
