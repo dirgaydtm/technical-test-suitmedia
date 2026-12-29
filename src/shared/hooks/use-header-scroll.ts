@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-const HEADER_HEIGHT = 100;
 const SCROLL_THRESHOLD = 5;
 
 export function useHeaderScroll() {
@@ -14,7 +13,7 @@ export function useHeaderScroll() {
       const y = window.scrollY;
       setAtTop(y <= 0);
       if (Math.abs(y - lastY) < SCROLL_THRESHOLD) return;
-      setHidden(y > lastY && y > HEADER_HEIGHT);
+      setHidden(y > lastY && y > 0);
       lastY = y;
     }
 
